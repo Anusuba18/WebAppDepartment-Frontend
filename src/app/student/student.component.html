@@ -1,0 +1,34 @@
+<h2>Student</h2>
+
+<input [(ngModel)]="student.name" placeholder="Name">
+<input [(ngModel)]="student.age" placeholder="Age">
+<input [(ngModel)]="student.gender" placeholder="Gender">
+<input [(ngModel)]="student.email" placeholder="Email">
+
+<select [(ngModel)]="student.departmentId">
+  <option *ngFor="let d of departments" [value]="d.id">
+    {{d.departmentName}}
+  </option>
+</select>
+
+<button (click)="save()">Save</button>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Department</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let s of students">
+    <td>{{s.id}}</td>
+    <td>{{s.name}}</td>
+    <td>{{s.age}}</td>
+    <td>{{s.departmentId}}</td>
+    <td>
+      <button (click)="delete(s.id)">Delete</button>
+    </td>
+  </tr>
+</table>

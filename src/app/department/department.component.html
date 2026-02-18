@@ -1,0 +1,27 @@
+<h2>Department</h2>
+
+<input [(ngModel)]="dept.departmentName" placeholder="Department Name">
+<input [(ngModel)]="dept.hod" placeholder="HOD">
+<input [(ngModel)]="dept.blockNumber" placeholder="Block Number">
+
+<button (click)="save()">Save</button>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>HOD</th>
+    <th>Block</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let d of departments">
+    <td>{{d.id}}</td>
+    <td>{{d.departmentName}}</td>
+    <td>{{d.hod}}</td>
+    <td>{{d.blockNumber}}</td>
+    <td>
+      <button (click)="delete(d.id)">Delete</button>
+    </td>
+  </tr>
+</table>
